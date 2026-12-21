@@ -4,6 +4,7 @@
 $ curl 'https://ci.example.com/go/api/admin/materials/svn/notify' \
       -u 'username:password' \
       -H 'Accept: <%= data.apis.versions.materials %>' \
+      -H 'Content-Type: application/json' \
       -X POST \
       -d '{"repository_url": "http://svn.example.com/test-repo"}'
 ```
@@ -54,7 +55,7 @@ The post commit hook is located at `/path/to/repository/hooks/post-commit`.
 curl 'https://ci.example.com/go/api/admin/materials/svn/notify' \
     -u 'username:password' \
     -H 'Accept: <%= data.apis.versions.materials %>' \
-    -H 'Content-Type: application/json'
+    -H 'Content-Type: application/json' \
     -X POST \
     -d '{"repository_url": "http://svn.example.com/test-repo"}'
 
@@ -64,8 +65,10 @@ REPOS="$1"
 REV="$2"
 UUID=$(svnlook uuid $1)
 
-curl 'https://ci.example.com/go/api/material/svn/notify' \
+curl 'https://ci.example.com/go/api/admin/materials/svn/notify' \
     -u 'username:password' \
+    -H 'Accept: <%= data.apis.versions.materials %>' \
+    -H 'Content-Type: application/json' \
     -X POST \
-    -d '{"uuid": "$UUID"}'
+    -d "{\"uuid\": \"$UUID\"}"
 ```

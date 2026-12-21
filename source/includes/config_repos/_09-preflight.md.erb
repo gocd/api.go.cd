@@ -4,6 +4,7 @@
 $ curl "https://ci.example.com/go/api/admin/config_repo_ops/preflight?pluginId=yaml.config.plugin&repoId=myExistingRepo" \
       -u 'username:password' \
       -H 'Accept: application/vnd.go.cd.v1+json' \
+      -H 'X-GoCD-Confirm: true' \
       -F 'files[]=@path/to/file1.gocd.yaml' \
       -F 'files[]=@path/to/file2.gocd.yaml'
 ```
