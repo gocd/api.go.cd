@@ -4,10 +4,10 @@
 $ curl 'https://ci.example.com/go/api/stages/myPipeline/myPipelineRunCounter/myStage/myStageCounter/run-selected-jobs' \
       -u 'username:password' \
       -H 'Content-Type: application/json' \
-      -H 'Accept: <%= data.apis.versions.stage_instances %>'
+      -H 'Accept: <%= data.apis.versions.stage_instances %>' \
       -X POST \
       -d '{
-            jobs: ["job1", "job2"]
+            "jobs": ["job1", "job2"]
       }'
 ```
 
