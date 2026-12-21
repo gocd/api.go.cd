@@ -2783,6 +2783,7 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s2">"https://ci.example.com/go/api/admin/config_repo_ops/preflight?pluginId=yaml.config.plugin&amp;repoId=myExistingRepo"</span> <span class="se">\</span>
       <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
       <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v1+json'</span> <span class="se">\</span>
+      <span class="nt">-H</span> <span class="s1">'X-GoCD-Confirm: true'</span> <span class="se">\</span>
       <span class="nt">-F</span> <span class="s1">'files[]=@path/to/file1.gocd.yaml'</span> <span class="se">\</span>
       <span class="nt">-F</span> <span class="s1">'files[]=@path/to/file2.gocd.yaml'</span>
 </code></pre></div>
@@ -4863,7 +4864,7 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <h2 id="get-all-materials">Get all materials</h2>
 
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/config/materials'</span> <span class="se">\</span>
-      <span class="nt">-u</span> <span class="s1">'username:password'</span>
+      <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
       <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v2+json'</span>
 </code></pre></div>
 
@@ -4963,7 +4964,7 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <h2 id="get-material-modifications">Get material modifications</h2>
 
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/materials/03c8d2a131154436b6ef2d621c6f773837481aaea8c5c1bb9c0cb9b5bc64a2f1/modifications'</span> <span class="se">\</span>
-      <span class="nt">-u</span> <span class="s1">'username:password'</span>
+      <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
       <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v2+json'</span>
 </code></pre></div>
 
@@ -5657,7 +5658,7 @@ following message.</p>
 
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/admin/packages/package.id'</span> <span class="se">\</span>
       <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
-      <span class="nt">-H</span> <span class="s1">'Accept:application/vnd.go.cd.v2+json'</span>
+      <span class="nt">-H</span> <span class="s1">'Accept:application/vnd.go.cd.v2+json'</span> <span class="se">\</span>
       <span class="nt">-i</span>
 </code></pre></div>
 
@@ -6316,7 +6317,7 @@ following message.</p>
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="nt">-i</span> <span class="s2">"https://ci.example.com/go/api/admin/repositories/repository-id"</span> <span class="se">\</span>
 <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
 <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v1+json'</span> <span class="se">\</span>
-<span class="nt">-H</span> <span class="s1">'Content-Type: application/vnd.go.cd.v1+json'</span> <span class="se">\</span>
+<span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
 <span class="nt">-H</span> <span class="s1">'If-Match: "e34c022772eff57ec53b6d50853be343"'</span> <span class="se">\</span>
 <span class="nt">-X</span> PUT <span class="nt">-d</span> <span class="s1">'{
   "repo_id": "repository-id",
@@ -11154,6 +11155,7 @@ dependent on the plugin to be configured. Use the result of
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/admin/security/roles'</span> <span class="se">\</span>
       <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
       <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v3+json'</span> <span class="se">\</span>
+      <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
       <span class="nt">-X</span> PATCH <span class="se">\</span>
       <span class="nt">-d</span> <span class="s1">'{
       "operations": [
@@ -14861,7 +14863,7 @@ OK!
 
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/agents/adb9540a-b954-4571-9d9b-2f330739d4da/kill_running_tasks'</span> <span class="se">\</span>
       <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
-      <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v7+json'</span>
+      <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v7+json'</span> <span class="se">\</span>
       <span class="nt">-H</span> <span class="s1">'X-GoCD-Confirm: true'</span> <span class="se">\</span>
       <span class="nt">-X</span> POST
 </code></pre></div>
@@ -17001,6 +17003,7 @@ that can be used for polling the status of the backup.</p>
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/admin/materials/svn/notify'</span> <span class="se">\</span>
       <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
       <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v2+json'</span> <span class="se">\</span>
+      <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
       <span class="nt">-X</span> POST <span class="se">\</span>
       <span class="nt">-d</span> <span class="s1">'{"repository_url": "http://svn.example.com/test-repo"}'</span>
 </code></pre></div>
@@ -17070,7 +17073,7 @@ that can be used for polling the status of the backup.</p>
 curl <span class="s1">'https://ci.example.com/go/api/admin/materials/svn/notify'</span> <span class="se">\</span>
     <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
     <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v2+json'</span> <span class="se">\</span>
-    <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span>
+    <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
     <span class="nt">-X</span> POST <span class="se">\</span>
     <span class="nt">-d</span> <span class="s1">'{"repository_url": "http://svn.example.com/test-repo"}'</span>
 
@@ -17080,10 +17083,12 @@ curl <span class="s1">'https://ci.example.com/go/api/admin/materials/svn/notify'
 <span class="nv">REV</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
 <span class="nv">UUID</span><span class="o">=</span><span class="si">$(</span>svnlook uuid <span class="nv">$1</span><span class="si">)</span>
 
-curl <span class="s1">'https://ci.example.com/go/api/material/svn/notify'</span> <span class="se">\</span>
+curl <span class="s1">'https://ci.example.com/go/api/admin/materials/svn/notify'</span> <span class="se">\</span>
     <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
+    <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v2+json'</span> <span class="se">\</span>
+    <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
     <span class="nt">-X</span> POST <span class="se">\</span>
-    <span class="nt">-d</span> <span class="s1">'{"uuid": "$UUID"}'</span>
+    <span class="nt">-d</span> <span class="s2">"{</span><span class="se">\"</span><span class="s2">uuid</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="nv">$UUID</span><span class="se">\"</span><span class="s2">}"</span>
 </code></pre></div><h2 id="notify-git-materials">Notify Git materials</h2>
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/admin/materials/git/notify'</span> <span class="se">\</span>
       <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
@@ -17159,8 +17164,8 @@ curl <span class="s1">'https://ci.example.com/go/api/admin/materials/git/notify'
 </code></pre></div><h2 id="notify-mercurial-materials">Notify Mercurial materials</h2>
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/admin/materials/hg/notify'</span> <span class="se">\</span>
       <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
-      <span class="nt">-H</span> <span class="s1">'Accept: '</span> <span class="se">\</span>
-      <span class="nt">-H</span> <span class="s1">'Content-Type: application/json %&gt;'</span> <span class="se">\</span>
+      <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v2+json'</span> <span class="se">\</span>
+      <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
       <span class="nt">-X</span> POST <span class="se">\</span>
       <span class="nt">-d</span> <span class="s1">'{"repository_url": "ssh://hg.example.com/hg/repos/funky-widgets"}'</span>
 </code></pre></div>
@@ -20577,10 +20582,10 @@ of failure or cancellation etc. The API requires user to have operate permission
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/stages/myPipeline/myPipelineRunCounter/myStage/myStageCounter/run-selected-jobs'</span> <span class="se">\</span>
       <span class="nt">-u</span> <span class="s1">'username:password'</span> <span class="se">\</span>
       <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
-      <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v3+json'</span>
+      <span class="nt">-H</span> <span class="s1">'Accept: application/vnd.go.cd.v3+json'</span> <span class="se">\</span>
       <span class="nt">-X</span> POST <span class="se">\</span>
       <span class="nt">-d</span> <span class="s1">'{
-            jobs: ["job1", "job2"]
+            "jobs": ["job1", "job2"]
       }'</span>
 </code></pre></div>
 
