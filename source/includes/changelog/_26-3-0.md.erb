@@ -3,6 +3,7 @@
 ### Updated
 
 - The [Agent job run history](#agent-job-run-history) API now includes the `hostname` of the agent.
+- All APIs, other than the [webhook](#webhook) APIs, now consistently validate modification requests (`POST`, `PUT` and `PATCH`). Requests with a body must send `Content-Type: application/json` or the `X-GoCD-Confirm: true` header, and requests without a body must send the `X-GoCD-Confirm: true` header. Previously some APIs did not enforce this, as intended.
 
 ### Added
 
