@@ -21378,6 +21378,7 @@ of failure or cancellation etc. The API requires user to have operate permission
 
 <ul>
 <li>The <a href="#agent-job-run-history">Agent job run history</a> API now includes the <code class="prettyprint">hostname</code> of the agent.</li>
+<li>All APIs, other than the <a href="#webhook">webhook</a> APIs, now consistently validate modification requests (<code class="prettyprint">POST</code>, <code class="prettyprint">PUT</code> and <code class="prettyprint">PATCH</code>). Requests with a body must send <code class="prettyprint">Content-Type: application/json</code> or the <code class="prettyprint">X-GoCD-Confirm: true</code> header, and requests without a body must send the <code class="prettyprint">X-GoCD-Confirm: true</code> header. Previously some APIs did not enforce this, as intended.</li>
 </ul>
 
 <h3 id="added">Added</h3>
