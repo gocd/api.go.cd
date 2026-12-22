@@ -34,6 +34,7 @@ end
 # Livereload in dev mode
 activate :livereload
 activate :autoprefixer do |config|
+  ExecJS.runtime = ExecJS::Runtimes::Node # avoid picking up other runtimes, e.g. an unconfigured bun shim
   config.browsers = ['last 2 version', 'Firefox ESR']
   config.cascade  = false
   config.inline   = true
