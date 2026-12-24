@@ -48,7 +48,7 @@ json = {
   configuration:   [
     { key: 'username', value: 'admin' },
     { key: 'password', encrypted_value: '1f3rrs9uhn63hd' },
-    { key: 'url', value: 'https://github.com/sample/example.git', is_secure: true }
+    { key: 'url', value: 'https://github.com/sample/example.git', secure: true }
   ]
 }
 %>
@@ -58,6 +58,6 @@ describe_sub_object 'The configuration property object', json: json, html_id: 'c
   key             'String',  'The name of the property key'
   value           'String',  'The value of the property. You MUST specify one of `value` or `encrypted_value`.'
   encrypted_value 'String',  'The encrypted value of the property. You MUST specify one of `value` or `encrypted_value`.'
-  is_secure       'Boolean', 'Specify whether the given property is secure or not. If true and `encrypted_value` is not specified, GoCD will store the value in encrypted format'
+  secure          'Boolean', 'Specify whether the given property is secure or not. If true and `encrypted_value` is not specified, GoCD will store the value in encrypted format'
 end
 %>
