@@ -1944,7 +1944,7 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
     </span><span class="p">{</span><span class="w">
       </span><span class="nl">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"url"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/sample/example.git"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"is_secure"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+      </span><span class="nl">"secure"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
@@ -1975,7 +1975,7 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <td>The encrypted value of the property. You MUST specify one of <code class="prettyprint">value</code> or <code class="prettyprint">encrypted_value</code>.</td>
 </tr>
 <tr>
-<td><code class="prettyprint">is_secure</code></td>
+<td><code class="prettyprint">secure</code></td>
 <td>Boolean</td>
 <td>Specify whether the given property is secure or not. If true and <code class="prettyprint">encrypted_value</code> is not specified, GoCD will store the value in encrypted format.</td>
 </tr>
@@ -21965,7 +21965,7 @@ removal on an accelerated schedule.</p>
 <li>Introduced version 4 of the <a href="#config-repo">Config Repo API</a>.
 
 <ul>
-<li>Config Repo plugins now allows user defined configurations. This version introduces <code class="prettyprint">is_secure</code> property for user defined configurations.</li>
+<li>Config Repo plugins now allows user defined configurations. This version introduces <code class="prettyprint">secure</code> property for user defined configurations.</li>
 </ul></li>
 </ul>
 
