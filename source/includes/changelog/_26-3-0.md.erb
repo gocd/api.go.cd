@@ -4,6 +4,9 @@
 
 - The [Agent job run history](#agent-job-run-history) API now includes the `hostname` of the agent.
 - All APIs, other than the [webhook](#webhook) APIs, now consistently validate modification requests (`POST`, `PUT` and `PATCH`). Requests with a body must send `Content-Type: application/json` or the `X-GoCD-Confirm: true` header, and requests without a body must send the `X-GoCD-Confirm: true` header. Previously some APIs did not enforce this, as intended.
+- The [Environment Config](#environment-config), [Config repo](#config-repo), [Cluster profiles](#cluster-profiles), [Elastic agent profiles](#elastic-agent-profiles) and [Template config](#template-config) APIs now only include [encrypted values](#encrypted-values) for users who can administer the relevant entity.
+- All APIs which return plugin properties now include `secure: true` for those with an [encrypted value](#encrypted-values).
+- The [Materials](#materials), [Pipeline comparison](#compare-pipeline-instances) and [Maintenance mode info](#get-maintenance-mode-info) APIs no longer include the `encrypted_password` of materials.
 
 ### Added
 

@@ -24,6 +24,22 @@ Beginning with GoCD version 19.8, it is possible to omit the version number by s
 
 If you specify an unsupported `Accept` header, GoCD will respond with a status code `404` error message `The url you are trying to reach appears to be incorrect`.
 
+## Encrypted values
+
+Secrets stored in the GoCD configuration, such as secure environment variables, secure plugin properties and material passwords, are returned in encrypted form, as an `encrypted_value` or `encrypted_password`.
+
+Beginning with GoCD version 26.3.0, the encrypted form is only included if you are permitted to administer the entity it belongs to. If you can only view the entity:
+
+| Secret                       | Response                                               |
+|------------------------------|--------------------------------------------------------|
+| Secure environment variables | `secure` is `true`, and `encrypted_value` is omitted.  |
+| Secure plugin properties     | `secure` is `true`, and `encrypted_value` is omitted.  |
+| Material passwords           | `encrypted_password` is omitted.                       |
+
+For plugin properties, `secure` is only included in responses if the property has an encrypted value.
+
+APIs which only list materials for information, such as [Materials](#materials), [Pipeline comparison](#compare-pipeline-instances) and [Maintenance mode info](#get-maintenance-mode-info), do not include the `encrypted_password` for any user.
+
 ## GoCD Deprecated APIs
 
 GoCD may deprecate APIs for any of the following reasons:

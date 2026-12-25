@@ -45,7 +45,6 @@ end
       attributes: {
           url:                'https://github.com/gocd/api.go.cd',
           username:           'bob',
-          encrypted_password: 'aSdiFgRRZ6A=',
           branch:             'master',
           auto_update:        true,
           display_type:       'Git',
@@ -58,8 +57,6 @@ end
   describe_sub_object 'The compare git material attributes', json: git_json, html_id: 'compare-git-material-attributes' do
     url                 'String',  'The URL of the git repository.'
     username            'String',  'The user account for the remote repository.', since: '19.4.0'
-    password            'String',  'The password for the specified user.', since: '19.4.0'
-    encrypted_password  'String',  'The encrypted password for the specified user.', since: '19.4.0'
     branch              'String',  'The git branch to build.'
     auto_update         'Boolean', 'Whether to poll for new changes or not.'
     display_type        'String',  'The display type for the given material.', since: '20.2.0'
@@ -74,7 +71,6 @@ end
           url:                'svn://svn.example.com/myProject/trunk',
           username:           'admin',
           auto_update:        true,
-          encrypted_password: 'aSdiFgRRZ6A=',
           check_externals:    true,
           display_type:       'Subversion',
           description:        'URL: svn://svn.example.com/myProject/trunk, Username: admin, CheckExternals: true'
@@ -86,8 +82,6 @@ end
   describe_sub_object 'The compare svn material attributes', json: svn_json, html_id: 'compare-svn-material-attributes' do
     url                 'String',  'The URL of the subversion repository.'
     username            'String',  'The user account for the remote repository.'
-    password            'String',  'The password for the specified user.'
-    encrypted_password  'String',  'The encrypted password for the specified user.'
     auto_update         'Boolean', 'Whether to poll for new changes or not.'
     check_externals     'Boolean', 'Whether the changes o the externals will trigger the pipeline automatically or not.'
     display_type        'String',  'The display type for the given material.', since: '20.2.0'
@@ -101,7 +95,6 @@ end
       attributes: {
           url:                'http://hg.example.com/hg/api.go.cd',
           username:           'bob',
-          encrypted_password: 'aSdiFgRRZ6A=',
           branch:             'feature',
           auto_update:        true,
           display_type:       'Mercurial',
@@ -114,8 +107,6 @@ end
   describe_sub_object 'The compare mercurial material attributes', json: hg_json, html_id: 'compare-hg-material-attributes' do
     url                 'String',  'The URL of the mercurial repository.'
     username            'String',  'The user account for the remote repository.', since: '19.4.0'
-    password            'String',  'The password for the specified user.', since: '19.4.0'
-    encrypted_password  'String',  'The encrypted password for the specified user.', since: '19.4.0'
     branch              'String',  'The mercurial branch to build.', since: '19.4.0'
     auto_update         'Boolean', 'Whether to poll for new changes or not.'
     display_type        'String',  'The display type for the given material.', since: '20.2.0'
@@ -132,7 +123,6 @@ end
           view:               'sample_view',
           auto_update:        true,
           username:           'admin',
-          encrypted_password: 'aSdiFgRRZ6A=',
           display_type:       'Perforce',
           description:        'URL: p4.example.com:8080, View: sample_view, Username: admin'
       }
@@ -146,8 +136,6 @@ end
     view                'String',  'The Perforce view.'
     auto_update         'Boolean', 'Whether to poll for new changes or not.'
     username            'String',  'The username to be used.'
-    password            'String',  'The password for the specified user.'
-    encrypted_password  'String',  'The encrypted password for the specified user.'
     display_type        'String',  'The display type for the given material.', since: '20.2.0'
     description         'String',  'A brief description about the material.', since: '20.2.0'
   end
@@ -161,7 +149,6 @@ end
           project_path:       '$/',
           domain:             'corporate/domain',
           username:           'admin',
-          encrypted_password: 'aSdiFgRRZ6A=',
           display_type:       'Tfs',
           description:        'URL: http://tfs.exampe.com:8000/tfs, Username: admin, Domain: corporate/domain, ProjectPath: $/'
       }
@@ -175,8 +162,6 @@ end
     domain              'String',  'The domain name for TFS authentication credentials.'
     auto_update         'Boolean', 'Whether to poll for new changes or not.'
     username            'String',  'The username of the account to access the TFS collection'
-    password            'String',  'The password of the account to access the TFS collection.'
-    encrypted_password  'String',  'The encrypted password of the account to access the TFS collection.'
     display_type        'String',  'The display type for the given material.', since: '20.2.0'
     description         'String',  'A brief description about the material.', since: '20.2.0'
   end

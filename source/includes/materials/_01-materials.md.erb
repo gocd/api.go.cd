@@ -4,7 +4,6 @@ json = {
       attributes: {
         url: 'https://github.com/gocd/api.go.cd',
         username: 'bob',
-        encrypted_password: 'aSdiFgRRZ6A=',
         branch: 'master',
         auto_update: true
       }
@@ -15,8 +14,6 @@ json = {
 describe_sub_object 'The git material attributes', json: json, html_id: 'materials-git-material-attributes' do
   url                 'String',  'The URL of the git repository.'
   username            'String',  'The user account for the remote repository.'
-  password            'String',  'The password for the specified user.'
-  encrypted_password  'String',  'The encrypted password for the specified user.'
   branch              'String',  'The git branch to build.'
   auto_update         'Boolean', 'Whether to poll for new changes or not.'
 end
@@ -29,7 +26,6 @@ json = {
         url: 'svn://svn.example.com/myProject/trunk',
         username: 'admin',
         auto_update: true,
-        encrypted_password: 'aSdiFgRRZ6A=',
         check_externals: true
       }
     }
@@ -39,8 +35,6 @@ json = {
 describe_sub_object 'The svn material attributes', json: json, html_id: 'materials-svn-material-attributes' do
   url                 'String',  'The URL of the subversion repository.'
   username            'String',  'The user account for the remote repository.'
-  password            'String',  'The password for the specified user.'
-  encrypted_password  'String',  'The encrypted password for the specified user.'
   auto_update         'Boolean', 'Whether to poll for new changes or not.'
   check_externals     'Boolean', 'Whether the changes o the externals will trigger the pipeline automatically or not.'
 end
@@ -52,7 +46,6 @@ json = {
       attributes: {
         url: 'http://hg.example.com/hg/api.go.cd',
         username: 'bob',
-        encrypted_password: 'aSdiFgRRZ6A=',
         branch: 'feature',
         auto_update: true
       }
@@ -62,8 +55,6 @@ json = {
 describe_sub_object 'The mercurial material attributes', json: json, html_id: 'materials-hg-material-attributes' do
   url                 'String',  'The URL of the mercurial repository.'
   username            'String',  'The user account for the remote repository.'
-  password            'String',  'The password for the specified user.'
-  encrypted_password  'String',  'The encrypted password for the specified user.'
   branch              'String',  'The mercurial branch to build.'
   auto_update         'Boolean', 'Whether to poll for new changes or not.'
 end
@@ -77,8 +68,7 @@ json = {
     use_tickets: true,
     view: 'sample_view',
     auto_update: true,
-    username: 'admin',
-    encrypted_password: 'aSdiFgRRZ6A='
+    username: 'admin'
   }
 }
 %>
@@ -90,8 +80,6 @@ describe_sub_object 'The perforce material attributes', json: json, html_id: 'ma
   view                'String',  'The Perforce view.'
   auto_update         'Boolean', 'Whether to poll for new changes or not.'
   username            'String',  'The username to be used.'
-  password            'String',  'The password for the specified user.'
-  encrypted_password  'String',  'The encrypted password for the specified user.'
 end
 %>
 
@@ -102,8 +90,7 @@ json = {
     url: 'http://tfs.exampe.com:8000/tfs',
     project_path: '$/',
     domain: 'corporate/domain',
-    username: 'admin',
-    encrypted_password: 'aSdiFgRRZ6A='
+    username: 'admin'
   }
 }
 %>
@@ -115,8 +102,6 @@ describe_sub_object 'The tfs material attributes', json: json, html_id: 'materia
   domain              'String',  'The domain name for TFS authentication credentials.'
   auto_update         'Boolean', 'Whether to poll for new changes or not.'
   username            'String',  'The username of the account to access the TFS collection'
-  password            'String',  'The password of the account to access the TFS collection.'
-  encrypted_password  'String',  'The encrypted password of the account to access the TFS collection.'
 end
 %>
 

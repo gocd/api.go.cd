@@ -24,16 +24,17 @@ json = {
 
 <%=
 describe_sub_object 'The git material attributes', json: json, html_id: 'pipeline-config-git-material' do
-  name             'String',  'The name of this material.'
-  url              'String',  'The URL of the git repository.'
-  username         'String',  'The user account for the remote repository.', since: '19.4.0'
-  password         'String',  'The password for the specified user.', since: '19.4.0'
-  branch           'String',  'The git branch to build.'
-  destination      'String',  'The directory (relative to the pipeline directory) in which source code will be checked out.'
-  auto_update      'Boolean', 'Whether to poll for new changes or not.'
-  filter           'Object',  'The [filter](#pipeline-config-filter-object) specifies files in changesets that should not trigger a pipeline automatically.'
-  invert_filter    'Boolean', 'Invert filter to enable whitelist', since: '16.7.0'
-  shallow_clone    'Boolean', 'Clone with -n (--depth) option if set to true', since: '16.3.0'
+  name                'String',  'The name of this material.'
+  url                 'String',  'The URL of the git repository.'
+  username            'String',  'The user account for the remote repository.', since: '19.4.0'
+  password            'String',  'The password for the specified user.', since: '19.4.0'
+  encrypted_password  'String',  'The encrypted password for the specified user.', since: '19.4.0'
+  branch              'String',  'The git branch to build.'
+  destination         'String',  'The directory (relative to the pipeline directory) in which source code will be checked out.'
+  auto_update         'Boolean', 'Whether to poll for new changes or not.'
+  filter              'Object',  'The [filter](#pipeline-config-filter-object) specifies files in changesets that should not trigger a pipeline automatically.'
+  invert_filter       'Boolean', 'Invert filter to enable whitelist', since: '16.7.0'
+  shallow_clone       'Boolean', 'Clone with -n (--depth) option if set to true', since: '16.3.0'
 end
 %>
 
