@@ -173,6 +173,36 @@
 
 <p>If you specify an unsupported <code class="prettyprint">Accept</code> header, GoCD will respond with a status code <code class="prettyprint">404</code> error message <code class="prettyprint">The url you are trying to reach appears to be incorrect</code>.</p>
 
+<h2 id="encrypted-values">Encrypted values</h2>
+
+<p>Secrets stored in the GoCD configuration, such as secure environment variables, secure plugin properties and material passwords, are returned in encrypted form, as an <code class="prettyprint">encrypted_value</code> or <code class="prettyprint">encrypted_password</code>.</p>
+
+<p>Beginning with GoCD version 26.3.0, the encrypted form is only included if you are permitted to administer the entity it belongs to. If you can only view the entity:</p>
+
+<table><thead>
+<tr>
+<th>Secret</th>
+<th>Response</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Secure environment variables</td>
+<td><code class="prettyprint">secure</code> is <code class="prettyprint">true</code>, and <code class="prettyprint">encrypted_value</code> is omitted.</td>
+</tr>
+<tr>
+<td>Secure plugin properties</td>
+<td><code class="prettyprint">secure</code> is <code class="prettyprint">true</code>, and <code class="prettyprint">encrypted_value</code> is omitted.</td>
+</tr>
+<tr>
+<td>Material passwords</td>
+<td><code class="prettyprint">encrypted_password</code> is omitted.</td>
+</tr>
+</tbody></table>
+
+<p>For plugin properties, <code class="prettyprint">secure</code> is only included in responses if the property has an encrypted value.</p>
+
+<p>APIs which only list materials for information, such as <a href="#materials">Materials</a>, <a href="#compare-pipeline-instances">Pipeline comparison</a> and <a href="#get-maintenance-mode-info">Maintenance mode info</a>, do not include the <code class="prettyprint">encrypted_password</code> for any user.</p>
+
 <h2 id="gocd-deprecated-apis">GoCD Deprecated APIs</h2>
 
 <p>GoCD may deprecate APIs for any of the following reasons:</p>
@@ -4411,7 +4441,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
   </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/gocd/api.go.cd"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bob"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="p">,</span><span class="w">
     </span><span class="nl">"branch"</span><span class="p">:</span><span class="w"> </span><span class="s2">"master"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
   </span><span class="p">}</span><span class="w">
@@ -4438,16 +4467,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <td>The user account for the remote repository.</td>
 </tr>
 <tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password for the specified user.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password for the specified user.</td>
-</tr>
-<tr>
 <td><code class="prettyprint">branch</code></td>
 <td>String</td>
 <td>The git branch to build.</td>
@@ -4469,7 +4488,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"svn://svn.example.com/myProject/trunk"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="p">,</span><span class="w">
     </span><span class="nl">"check_externals"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
@@ -4495,16 +4513,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <td>The user account for the remote repository.</td>
 </tr>
 <tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password for the specified user.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password for the specified user.</td>
-</tr>
-<tr>
 <td><code class="prettyprint">auto_update</code></td>
 <td>Boolean</td>
 <td>Whether to poll for new changes or not.</td>
@@ -4525,7 +4533,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
   </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://hg.example.com/hg/api.go.cd"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bob"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="p">,</span><span class="w">
     </span><span class="nl">"branch"</span><span class="p">:</span><span class="w"> </span><span class="s2">"feature"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
   </span><span class="p">}</span><span class="w">
@@ -4552,16 +4559,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <td>The user account for the remote repository.</td>
 </tr>
 <tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password for the specified user.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password for the specified user.</td>
-</tr>
-<tr>
 <td><code class="prettyprint">branch</code></td>
 <td>String</td>
 <td>The mercurial branch to build.</td>
@@ -4584,8 +4581,7 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
     </span><span class="nl">"use_tickets"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"view"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_view"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="w">
+    </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
@@ -4624,16 +4620,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <td>String</td>
 <td>The username to be used.</td>
 </tr>
-<tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password for the specified user.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password for the specified user.</td>
-</tr>
 </tbody></table>
 
 <p><a id='materials-tfs-material-attributes'></a></p>
@@ -4646,8 +4632,7 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://tfs.exampe.com:8000/tfs"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"project_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$/"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"domain"</span><span class="p">:</span><span class="w"> </span><span class="s2">"corporate/domain"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="w">
+    </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
@@ -4685,16 +4670,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 <td><code class="prettyprint">username</code></td>
 <td>String</td>
 <td>The username of the account to access the TFS collection.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password of the account to access the TFS collection.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password of the account to access the TFS collection.</td>
 </tr>
 </tbody></table>
 
@@ -4910,7 +4885,6 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
           </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
           </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AES:lTFKwi5NvrlqmQ3LOQ5UQA==:Ebggz5N27w54NrhSXKIbng=="</span><span class="p">,</span><span class="w">
           </span><span class="nl">"check_externals"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">},</span><span class="w">
@@ -6760,6 +6734,11 @@ following message.</p>
 <td><code class="prettyprint">password</code></td>
 <td>String</td>
 <td>The password for the specified user. <strong>Since v19.4.0</strong>.</td>
+</tr>
+<tr>
+<td><code class="prettyprint">encrypted_password</code></td>
+<td>String</td>
+<td>The encrypted password for the specified user. <strong>Since v19.4.0</strong>.</td>
 </tr>
 <tr>
 <td><code class="prettyprint">branch</code></td>
@@ -18312,7 +18291,6 @@ of failure or cancellation etc. The API requires user to have operate permission
   </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/gocd/api.go.cd"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bob"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="p">,</span><span class="w">
     </span><span class="nl">"branch"</span><span class="p">:</span><span class="w"> </span><span class="s2">"master"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"display_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Git"</span><span class="p">,</span><span class="w">
@@ -18339,16 +18317,6 @@ of failure or cancellation etc. The API requires user to have operate permission
 <td><code class="prettyprint">username</code></td>
 <td>String</td>
 <td>The user account for the remote repository. <strong>Since v19.4.0</strong>.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password for the specified user. <strong>Since v19.4.0</strong>.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password for the specified user. <strong>Since v19.4.0</strong>.</td>
 </tr>
 <tr>
 <td><code class="prettyprint">branch</code></td>
@@ -18382,7 +18350,6 @@ of failure or cancellation etc. The API requires user to have operate permission
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"svn://svn.example.com/myProject/trunk"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="p">,</span><span class="w">
     </span><span class="nl">"check_externals"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"display_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Subversion"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"URL: svn://svn.example.com/myProject/trunk, Username: admin, CheckExternals: true"</span><span class="w">
@@ -18408,16 +18375,6 @@ of failure or cancellation etc. The API requires user to have operate permission
 <td><code class="prettyprint">username</code></td>
 <td>String</td>
 <td>The user account for the remote repository.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password for the specified user.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password for the specified user.</td>
 </tr>
 <tr>
 <td><code class="prettyprint">auto_update</code></td>
@@ -18450,7 +18407,6 @@ of failure or cancellation etc. The API requires user to have operate permission
   </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
     </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://hg.example.com/hg/api.go.cd"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bob"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="p">,</span><span class="w">
     </span><span class="nl">"branch"</span><span class="p">:</span><span class="w"> </span><span class="s2">"feature"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"display_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Mercurial"</span><span class="p">,</span><span class="w">
@@ -18477,16 +18433,6 @@ of failure or cancellation etc. The API requires user to have operate permission
 <td><code class="prettyprint">username</code></td>
 <td>String</td>
 <td>The user account for the remote repository. <strong>Since v19.4.0</strong>.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password for the specified user. <strong>Since v19.4.0</strong>.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password for the specified user. <strong>Since v19.4.0</strong>.</td>
 </tr>
 <tr>
 <td><code class="prettyprint">branch</code></td>
@@ -18522,7 +18468,6 @@ of failure or cancellation etc. The API requires user to have operate permission
     </span><span class="nl">"view"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_view"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"auto_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="p">,</span><span class="w">
     </span><span class="nl">"display_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Perforce"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"URL: p4.example.com:8080, View: sample_view, Username: admin"</span><span class="w">
   </span><span class="p">}</span><span class="w">
@@ -18564,16 +18509,6 @@ of failure or cancellation etc. The API requires user to have operate permission
 <td>The username to be used.</td>
 </tr>
 <tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password for the specified user.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password for the specified user.</td>
-</tr>
-<tr>
 <td><code class="prettyprint">display_type</code></td>
 <td>String</td>
 <td>The display type for the given material. <strong>Since v20.2.0</strong>.</td>
@@ -18596,7 +18531,6 @@ of failure or cancellation etc. The API requires user to have operate permission
     </span><span class="nl">"project_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$/"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"domain"</span><span class="p">:</span><span class="w"> </span><span class="s2">"corporate/domain"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"encrypted_password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aSdiFgRRZ6A="</span><span class="p">,</span><span class="w">
     </span><span class="nl">"display_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tfs"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"URL: http://tfs.exampe.com:8000/tfs, Username: admin, Domain: corporate/domain, ProjectPath: $/"</span><span class="w">
   </span><span class="p">}</span><span class="w">
@@ -18636,16 +18570,6 @@ of failure or cancellation etc. The API requires user to have operate permission
 <td><code class="prettyprint">username</code></td>
 <td>String</td>
 <td>The username of the account to access the TFS collection.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">password</code></td>
-<td>String</td>
-<td>The password of the account to access the TFS collection.</td>
-</tr>
-<tr>
-<td><code class="prettyprint">encrypted_password</code></td>
-<td>String</td>
-<td>The encrypted password of the account to access the TFS collection.</td>
 </tr>
 <tr>
 <td><code class="prettyprint">display_type</code></td>
@@ -21379,6 +21303,9 @@ of failure or cancellation etc. The API requires user to have operate permission
 <ul>
 <li>The <a href="#agent-job-run-history">Agent job run history</a> API now includes the <code class="prettyprint">hostname</code> of the agent.</li>
 <li>All APIs, other than the <a href="#webhook">webhook</a> APIs, now consistently validate modification requests (<code class="prettyprint">POST</code>, <code class="prettyprint">PUT</code> and <code class="prettyprint">PATCH</code>). Requests with a body must send <code class="prettyprint">Content-Type: application/json</code> or the <code class="prettyprint">X-GoCD-Confirm: true</code> header, and requests without a body must send the <code class="prettyprint">X-GoCD-Confirm: true</code> header. Previously some APIs did not enforce this, as intended.</li>
+<li>The <a href="#environment-config">Environment Config</a>, <a href="#config-repo">Config repo</a>, <a href="#cluster-profiles">Cluster profiles</a>, <a href="#elastic-agent-profiles">Elastic agent profiles</a> and <a href="#template-config">Template config</a> APIs now only include <a href="#encrypted-values">encrypted values</a> for users who can administer the relevant entity.</li>
+<li>All APIs which return plugin properties now include <code class="prettyprint">secure: true</code> for those with an <a href="#encrypted-values">encrypted value</a>.</li>
+<li>The <a href="#materials">Materials</a>, <a href="#compare-pipeline-instances">Pipeline comparison</a> and <a href="#get-maintenance-mode-info">Maintenance mode info</a> APIs no longer include the <code class="prettyprint">encrypted_password</code> of materials.</li>
 </ul>
 
 <h3 id="added">Added</h3>
