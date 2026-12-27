@@ -2340,6 +2340,10 @@ Refer <a href="#api-changelog">changelog</a> section for the list of deprecated 
 </tr>
 </tbody></table>
 
+<aside class="warning">
+  <strong>Note:</strong> Beginning with GoCD version 26.3.0, TFS config repositories are deprecated and disabled by default, pending removal in a future release. They can be created, but GoCD will not load configuration from them unless the system property <code>gocd.config.repositories.tfs.enabled=true</code> is set on the GoCD server. This is insecure, and not recommended.
+</aside>
+
 <h2 id="get-all-config-repos">Get all Config repos</h2>
 
 <div class="highlight"><pre class="highlight shell"><code><span class="nv">$ </span>curl <span class="s1">'https://ci.example.com/go/api/admin/config_repos'</span> <span class="se">\</span>
@@ -21323,7 +21327,7 @@ of failure or cancellation etc. The API requires user to have operate permission
 <h3 id="deprecations">Deprecations</h3>
 
 <ul>
-<li>No deprecations in this release</li>
+<li><a href="#config-repo-tfs-material-attributes">Config repos</a> using <code class="prettyprint">tfs</code> materials are deprecated and disabled by default, pending removal in a future release. They can be enabled by setting the system property <code class="prettyprint">gocd.config.repositories.tfs.enabled=true</code> on the GoCD server. Other uses of <code class="prettyprint">tfs</code> materials are unaffected.</li>
 </ul>
 
 <h2 id="changes-in-26-2-0">Changes in 26.2.0</h2>
