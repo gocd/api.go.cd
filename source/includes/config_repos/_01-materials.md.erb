@@ -135,3 +135,7 @@ describe_sub_object 'The tfs material attributes', json: json, html_id: 'config-
   encrypted_password  'String',  'The encrypted password of the account to access the TFS collection.'
 end
 %>
+
+<aside class="warning">
+  <strong>Note:</strong> Beginning with GoCD version 26.3.0, TFS config repositories are deprecated and disabled by default, pending removal in a future release. They can be created, but GoCD will not load configuration from them unless the system property <code>gocd.config.repositories.tfs.enabled=true</code> is set on the GoCD server. This is insecure, and not recommended.
+</aside>
